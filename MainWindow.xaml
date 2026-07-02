@@ -1,0 +1,202 @@
+<ui:FluentWindow
+    x:Class="SoundMgr.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="SoundMgr"
+    Width="1100" Height="700"
+    MinWidth="800" MinHeight="560"
+    WindowStartupLocation="CenterScreen"
+    ExtendsContentIntoTitleBar="True"
+    WindowBackdropType="Acrylic">
+
+    <ui:FluentWindow.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="6" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}" BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background"
+                                        Value="{ui:ThemeResource SubtleFillColorSecondaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background"
+                                        Value="{ui:ThemeResource SubtleFillColorTertiaryBrush}"/>
+                                <Setter Property="Foreground"
+                                        Value="{ui:ThemeResource SystemAccentColorPrimaryBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavBottomButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ui:ThemeResource TextFillColorSecondaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="6" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background"
+                                        Value="{ui:ThemeResource SubtleFillColorSecondaryBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  
+            <RowDefinition Height="*"/>     
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0"
+                     ShowMinimize="True"
+                     ShowMaximize="True"
+                     ShowClose="True">
+            
+            <ui:TitleBar.Header>
+                <StackPanel Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="Speaker248" FontSize="18"
+                                   Foreground="{ui:ThemeResource SystemAccentColorPrimaryBrush}"
+                                   Margin="0,0,8,0"/>
+                    <TextBlock Text="SoundMgr" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </ui:TitleBar.Header>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+                    BorderBrush="{ui:ThemeResource ControlElevationBorderBrush}"
+                    BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>  
+                        <RowDefinition Height="*"/>     
+                        <RowDefinition Height="Auto"/>  
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Padding="16,10,16,6">
+                        <TextBlock x:Name="AdminBadge" Text="● Standard User" FontSize="10"
+                                   Foreground="#FF9800"/>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Margin="8,4">
+                        <TextBlock Text="AUDIO" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"
+                                   Margin="12,0,0,6"/>
+
+                        <RadioButton x:Name="NavDevices"
+                                     Style="{StaticResource NavButtonStyle}"
+                                     Tag="Devices" IsChecked="True"
+                                     Click="NavButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Speaker224" FontSize="18" Margin="0,0,12,0"/>
+                                <TextBlock Text="Devices" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavMixer"
+                                     Style="{StaticResource NavButtonStyle}"
+                                     Tag="Mixer" Click="NavButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="SpeakerSettings24" FontSize="18" Margin="0,0,12,0"/>
+                                <TextBlock Text="App Mixer" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavVirtual"
+                                     Style="{StaticResource NavButtonStyle}"
+                                     Tag="Virtual" Click="NavButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="ArrowSync24" FontSize="18" Margin="0,0,12,0"/>
+                                <TextBlock Text="Virtual Devices" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <TextBlock Text="PRESETS" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"
+                                   Margin="12,20,0,6"/>
+
+                        <RadioButton x:Name="NavProfiles"
+                                     Style="{StaticResource NavButtonStyle}"
+                                     Tag="Profiles" Click="NavButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Bookmark24" FontSize="18" Margin="0,0,12,0"/>
+                                <TextBlock Text="Audio Profiles" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Margin="8,0,8,16">
+                        <Separator Margin="4,0,4,10"
+                                   Background="{ui:ThemeResource ControlElevationBorderBrush}"/>
+                        <Button x:Name="ThemeToggleBtn" Click="ThemeToggle_Click"
+                                Style="{StaticResource NavBottomButtonStyle}"
+                                ToolTip="Toggle dark/light mode">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon x:Name="ThemeIcon" Symbol="WeatherMoon24" FontSize="18" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="ThemeLabel" Text="Dark Mode" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="SettingsBtn" Click="Settings_Click"
+                                Style="{StaticResource NavBottomButtonStyle}"
+                                ToolTip="Open Windows Sound Settings">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon Symbol="Settings24" FontSize="18" Margin="0,0,10,0"/>
+                                <TextBlock Text="Windows Settings" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Frame x:Name="ContentFrame"
+                   Grid.Column="1"
+                   NavigationUIVisibility="Hidden"
+                   Background="{ui:ThemeResource ApplicationBackgroundBrush}"/>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
